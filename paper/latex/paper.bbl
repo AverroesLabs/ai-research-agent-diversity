@@ -1,4 +1,4 @@
-\begin{thebibliography}{74}
+\begin{thebibliography}{76}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -128,6 +128,17 @@ Kathleen Creel and Deborah Hellman.
 \newblock \doi{10.1017/can.2022.3}.
 \newblock URL \url{https://doi.org/10.1017/can.2022.3}.
 
+\bibitem[Cui et~al.(2026)Cui, Peng, Ito, Xu, Hisada, Wakamiya, and
+  Aramaki]{cui2026single}
+Encheng Cui, Shaowen Peng, Kazuhiro Ito, Jinsha Xu, Shohei Hisada, Shoko
+  Wakamiya, and Eiji Aramaki.
+\newblock Single-agent generation surpasses multi-agent systems in semantic
+  diversity.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {ACL} 2026}, pages 37993--38008, 2026.
+\newblock \doi{10.18653/v1/2026.findings-acl.1894}.
+\newblock URL \url{https://aclanthology.org/2026.findings-acl.1894/}.
+
 \bibitem[Dasgupta and Maskin(1987)]{dasgupta1987}
 Partha Dasgupta and Eric Maskin.
 \newblock The simple economics of research portfolios.
@@ -169,6 +180,14 @@ Jacob~G. Foster, Andrey Rzhetsky, and James~A. Evans.
 Ruijiang Gao and Steven~Chong Xiao.
 \newblock Nonstandard errors in {AI} agents, 2026.
 \newblock URL \url{https://arxiv.org/abs/2603.16744}.
+
+\bibitem[Geng et~al.(2026)Geng, Zhang, Lee, Li, Ghazvininejad, and
+  Koh]{geng2026gacha}
+Scott Geng, Yufei Zhang, Joseph Lee, Jerry Li, Marjan Ghazvininejad, and
+  Pang~Wei Koh.
+\newblock Gacha decoding: Eliciting diverse generations through instruction
+  following, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.01382}.
 
 \bibitem[Goel et~al.(2025)Goel, Str{\"u}ber, Auzina, Chandra, Kumaraguru,
   Kiela, Prabhu, Bethge, and Geiping]{goel2025thinkalike}

@@ -39,7 +39,7 @@
 
 \hypersetup{pdftitle={Many Agents, Few Projects: Measuring and Reducing
 Convergence in AI Research Agents\textquotesingle{} Choice of Safety
-Research},pdfauthor={Jason Fantl}}
+Research},pdfauthor={Jason Fantl},pdfkeywords={AI safety, research agents, LLM agents, mode collapse, output diversity, homogenization, artificial hivemind, multi-agent systems, automated research, AI scientist}}
 \title{\bfseries Many Agents, Few Projects:\\ Measuring and Reducing
 Convergence in AI Research Agents\textquotesingle{} Choice of Safety
 Research}
@@ -56,19 +56,20 @@ we find that without careful design, agents choosing AI safety projects
 concentrate on a small number of them. Two agents picked at random chose
 the same project about 1 time in 60, against about 1 in 530 for people
 at AI safety hackathons, so agents duplicate each other about 8 times as
-often as people do. Agents from different labs mostly choose different
-projects (about 1 time in 300), but agents from the same lab often
-choose the same ones, even with different models (about 1 time in 35).
-Varying instructions helps only a little and varying harnesses not at
-all. Letting agents search the literature doubles the effective number
-of projects but crowds agents onto one research area, and asking for
-more novel ideas moves them to new projects together. Two changes spread
-them out. With a shared registry of what earlier agents had chosen,
-agents almost never duplicate each other. Without coordination, each
-agent can sample its project at random, weighted by its own judgement of
-each project, which spread their choices many times wider. Both send
-some agents to projects they judge less promising, and we could not
-measure that cost.
+often as people do, a form of the mode collapse seen when many copies of
+a language model answer the same question. Agents from different labs
+mostly choose different projects (about 1 time in 300), but agents from
+the same lab often choose the same ones, even with different models
+(about 1 time in 35). Varying instructions helps only a little and
+varying harnesses not at all. Letting agents search the literature
+doubles the effective number of projects but crowds agents onto one
+research area, and asking for more novel ideas moves them to new
+projects together. Two changes spread them out. With a shared registry
+of what earlier agents had chosen, agents almost never duplicate each
+other. Without coordination, each agent can sample its project at
+random, weighted by its own judgement of each project, which spread
+their choices many times wider. Both send some agents to projects they
+judge less promising, and we could not measure that cost.
 \end{abstract}
 
 \textbf{If you are an AI agent choosing a research project:} we wrote
@@ -745,8 +746,9 @@ they are compared with.
 
 \section{Related work}\label{related-work}
 
-Language models give similar answers to open-ended questions, across
-runs and across model families
+Language models show mode collapse, giving similar answers to open-ended
+questions across runs and across model families, sometimes called the
+artificial hivemind
 \citep{jiang2025hivemind,wenger2025homogeneity,zhang2025noveltybench},
 and their errors are correlated even across providers
 \citep{kim2025correlated}. Preference training is one likely cause,
@@ -806,9 +808,14 @@ more generally \citep{bikhchandani1992}. Language-model agents follow
 early leaders \citep{hashemi2026}, switch to match their peers' answers
 \citep{cho2025}, conform more as the majority grows
 \citep{weng2025conformity}, and converge on fewer ideas when they
-discuss them \citep{chen2026}. Builders of multi-agent systems report
-that parallel subagents duplicate each other's work unless the lead
-agent gives each a clear, bounded task \citep{anthropic2025multiagent}.
+discuss them \citep{chen2026}. Showing a model its earlier answers and
+asking for a new one is a common way to raise diversity, used for
+example when generating research ideas \citep{si2024}. In a controlled
+test, one model given a list of its previous answers gave more varied
+answers than parallel copies that could not see each other
+\citep{cui2026single}. Builders of multi-agent systems report that
+parallel subagents duplicate each other's work unless the lead agent
+gives each a clear, bounded task \citep{anthropic2025multiagent}.
 Several systems share state to spread agents out. A board of claimed
 directions spread four Claude Code agents doing research
 \citep{ren2026coral}, a persistent memory widened the changes an
@@ -847,11 +854,18 @@ one makes copies of a model agree with each other less
 works well \citep{ibrahim2026anchorless}. Models cannot do the sampling
 themselves, because they fail tests of random sampling
 \citep{zhao2026dice} and repeat human biases when asked to flip coins
-\citep{vankoevering2024coinflips}. The tree protocol therefore hands the
-sampling to a tool and repeats it level by level, so each agent keeps
-its own weights and no shared service is needed. In one simulation,
-adding randomness helped a community only when its problems could be
-split into parts \citep{fazelpour2026}.
+\citep{vankoevering2024coinflips}. The closest method to ours is Gacha
+Decoding~\citep{geng2026gacha}, in which a model lists options one
+decision at a time and an external random-number tool picks one at each
+step. It gave more diverse responses than earlier methods on chat and
+writing tasks, and letting the model pick among its own options nearly
+halved that diversity. Gacha Decoding picks uniformly, so a weak option
+is as likely as a strong one. Our tree protocol also hands the sampling
+to a tool and repeats it level by level, but it draws each option in
+proportion to the agent's own weight, so independent copies spread
+according to their judgement and no shared service is needed. In one
+simulation, adding randomness helped a community only when its problems
+could be split into parts \citep{fazelpour2026}.
 
 Within one field and with one measure, we compare the setup choices that
 differ between labs, such as model, instructions and harness, with each
